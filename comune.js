@@ -31,15 +31,28 @@ function salvaCodice(q, v) {
 }
 
 /* Prende i codici dall'indirizzo (?o=...&d=...&m=...) e li ricorda.
-   Accetta anche ?id= dei vecchi link delle ore. */
+   Accetta anche ?id= dei vecchi link delle ore.
+   Un link personale vale per una persona sola: i codici che NON contiene
+   vengono dimenticati. Senza questo, aprendo sullo stesso telefono il link
+   di una persona senza timbrature si finiva nelle timbrature di un'altra. */
 function codiciDaIndirizzo() {
   var u = new URLSearchParams(location.search), trovati = {};
-  ['d', 'o', 'm', 'k'].forEach(function (q) {
+  ['d', 'o', 'm'].forEach(function (q) {
     var v = (u.get(q) || '').trim();
-    if (v) { salvaCodice(q, v); trovati[q] = v; }
+    if (v) trovati[q] = v;
   });
   var id = (u.get('id') || '').trim();
-  if (id && !trovati.o) { salvaCodice('o', id); trovati.o = id; }
+  if (id && !trovati.o) trovati.o = id;
+
+  if (trovati.o || trovati.d || trovati.m) {
+    var cambiata = ['o', 'd', 'm'].some(function (q) { return (trovati[q] || '') !== leggiCodice(q); });
+    ['o', 'd', 'm'].forEach(function (q) { salvaCodice(q, trovati[q] || ''); });
+    if (cambiata) { try { localStorage.removeItem('go.chi'); } catch (e) {} }
+  }
+
+  /* il link master e' a parte: non tocca i codici personali */
+  var k = (u.get('k') || '').trim();
+  if (k) { salvaCodice('k', k); trovati.k = k; }
   return trovati;
 }
 
@@ -121,7 +134,7 @@ function api(azione, dati) {
   });
 }
 
-var SENZA_RISERVA = { 'interventi.salva': true, 'master.timbra': true };
+var SENZA_RISERVA = { 'interventi.salva': true, 'master.timbra': true, 'servizi.fatto': true, 'master.servizioFatto': true };
 
 /* Codice unico di un salvataggio: se la stessa richiesta arriva due volte,
    il foglio la riconosce e non la scrive di nuovo. */

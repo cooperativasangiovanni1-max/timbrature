@@ -5,7 +5,7 @@
 
 const CACHE = 'coop-v16';
 const GUSCIO = [
-  './', './index.html', './config.js', './comune.js', './comune.css', './manifest.json',
+  './', './index.html', './config.js', './comune.js', './comune.css', './servizi.js', './manifest.json',
   './logo.png', './icona-192.png', './icona-512.png', './icona-maskable-512.png', './apple-touch-icon.png',
   './timbra/', './timbra/index.html',
   './ore/', './ore/index.html', './ore/interventi.html',

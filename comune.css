@@ -97,3 +97,25 @@ button { cursor: pointer; border-radius: 12px; }
                  justify-content: space-between; gap: 10px; }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ---------- servizi a calendario: trappole e giardini (servizi.js) ---------- */
+.srv .srv-voce { border-top: 1px solid var(--linea-chiara); padding: 12px 0; }
+.srv .srv-voce:first-of-type { border-top: 0; }
+.srv .srv-testa { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.srv .srv-testa b { display: block; font-size: 17px; font-weight: 600; }
+.srv .srv-testa span { display: block; font-size: 14px; color: var(--grigio); margin-top: 2px; }
+.srv .srv-quando { color: var(--inchiostro-2) !important; font-weight: 500; }
+.srv .srv-quando.ritardo { color: var(--rosso) !important; }
+.srv .srv-dove { font-size: 13px !important; }
+.srv .srv-fatto { flex: none; min-width: 88px; }
+.srv .srv-modulo { margin-top: 6px; }
+.srv .srv-conferma { margin-top: 14px; }
+.srv .srv-modulo .leggero { display: block; margin: 8px auto 0; }
+.srv .srv-sotto { display: flex; justify-content: space-between; font-size: 15px; font-weight: 600;
+                  color: var(--grigio); margin: 18px 0 2px; padding-top: 12px; border-top: 1px solid var(--linea); }
+.srv .srv-poi { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0;
+                border-top: 1px solid var(--linea-chiara); font-size: 15px; }
+.srv .srv-poi:first-of-type { border-top: 0; }
+.srv .srv-poi small { display: block; color: var(--grigio); font-size: 13px; }
+.srv .srv-poi .num { text-align: right; white-space: nowrap; }
+.srv .togli { background: none; border: 0; color: var(--rosso); font-size: 14px; padding: 6px 0 0; }
