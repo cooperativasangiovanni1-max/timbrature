@@ -123,7 +123,7 @@ function disegna(d) {
   if (d.messaggio) avvisa(d.messaggio, true);
   document.getElementById('nome').textContent = d.nome;
   /* trappole e giardini da fare (servizi.js) */
-  mostraServizi(document.getElementById('servizi-box'), d.servizi,
+  if (typeof mostraServizi === 'function') mostraServizi(document.getElementById('servizi-box'), d.servizi,
                 { codice: CODICE, mese: d.mese, dopo: function (s) { D.servizi = s; disegnaElenco(); } });
 
   /* il modulo si disegna una volta sola, cosi' non si perde quello che si sta scrivendo */

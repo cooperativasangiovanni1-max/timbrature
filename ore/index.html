@@ -304,7 +304,7 @@ function disegna(d) {
        '<textarea id="nota" placeholder="Qualcosa da segnalare su questo mese">' + esc(d.nota) + '</textarea></div>';
 
   c.innerHTML = h;
-  mostraServizi(document.getElementById('servizi-box'), d.servizi,
+  if (typeof mostraServizi === 'function') mostraServizi(document.getElementById('servizi-box'), d.servizi,
                 { codice: CODICE, mese: d.mese, dopo: function (s) { D.servizi = s; conta(); } });
   document.getElementById('mese').onchange = function () { carica(this.value); };
   document.getElementById('barra').classList.remove('nascosto');

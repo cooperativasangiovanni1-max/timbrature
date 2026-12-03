@@ -342,6 +342,82 @@
   .fat-emetti label { font-size: 13px; color: var(--grigio); }
   .fat-emetti .cas { display: block; width: 110px; text-align: left; margin-top: 3px; }
   .fat-riga.pagata { grid-template-columns: minmax(0, 1fr) auto auto; }
+  /* ---------- fatture: chi deve pagare e la tabella dell'anno ---------- */
+  .tf-comandi { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .tf-sel { width: auto; max-width: 100%; text-align: left; }
+  .arancio-t { color: #8A4B00; }
+  .tf-amm { background: var(--bianco); border: 1px solid var(--linea); border-radius: 12px; overflow: hidden; margin: 10px 0 16px; }
+  .tf-amm-riga { display: grid; grid-template-columns: minmax(0, 1fr) 90px 150px 120px 120px; gap: 12px; align-items: center;
+                 padding: 11px 16px; width: 100%; border: 0; border-bottom: 1px solid var(--linea-chiara); background: none;
+                 text-align: left; font-size: 15px; }
+  .tf-amm-riga:last-child { border-bottom: 0; }
+  button.tf-amm-riga:hover { background: #F7F9FA; }
+  .tf-amm-testa { font-size: 13px; color: var(--grigio); background: #F7F9FA; border-bottom: 1px solid var(--linea); padding-top: 8px; padding-bottom: 8px; }
+  .tf-amm-testa span:not(:first-child), .tf-amm .tf-c { text-align: right; }
+  .tf-amm-riga.spento { color: var(--grigio); }
+  .tf-amm-riga.spento b { font-weight: 500; }
+  .tf-amm small { display: block; color: var(--grigio); font-size: 12px; font-weight: 400; }
+  .tf-amm small.solo-tel { display: none; }
+  .tf-barra { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 16px 0 4px; }
+  .tf-barra .ordina { margin: 0; }
+  .tf-riassunto { margin: 0 0 6px; font-size: 15px; }
+  .tf-legenda { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--grigio); margin: 8px 0 4px; }
+  .tf-legenda span::before { content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px;
+                             vertical-align: -2px; background: var(--c); border: 1px solid rgba(14, 32, 56, .08); }
+  .tf-legenda .tf-leg-testo::before { display: none; }
+  .tf { background: var(--bianco); border: 1px solid var(--linea); border-radius: 12px; margin: 6px 0 16px; }
+  .tf-riga { display: grid; grid-template-columns: minmax(150px, 1fr) repeat(12, 52px) 96px; gap: 3px; align-items: center;
+             padding: 6px 10px; border-bottom: 1px solid var(--linea-chiara); }
+  .tf-riga:last-child { border-bottom: 0; }
+  .tf-riga.aperta { background: #FBFCFD; }
+  .tf-intestazione { font-size: 12px; color: var(--grigio); text-align: center; padding-top: 9px; padding-bottom: 7px;
+                     position: sticky; top: 0; background: var(--bianco); z-index: 2; border-radius: 12px 12px 0 0; }
+  .tf-intestazione span:first-child { text-align: left; }
+  .tf-intestazione span:last-child { text-align: right; }
+  .tf-gruppo { display: flex; justify-content: space-between; align-items: baseline; width: 100%; border: 0; background: #F3F5F7;
+               padding: 9px 12px 7px; font-weight: 600; font-size: 14.5px; text-align: left; border-bottom: 1px solid var(--linea-chiara); }
+  .tf-gruppo .leggero { font-weight: 400; font-size: 13px; }
+  .tf-nome { background: none; border: 0; text-align: left; padding: 3px 6px 3px 0; min-width: 0; border-radius: 6px; }
+  .tf-nome b { display: block; font-size: 14.5px; font-weight: 600; overflow-wrap: anywhere; line-height: 1.25; }
+  .tf-nome small { display: block; color: var(--grigio); font-size: 12px; }
+  .tf-serv { font-weight: 400; color: var(--grigio); }
+  .tf-m { height: 34px; border: 1px solid transparent; border-radius: 6px; font-size: 13px; padding: 0 2px; min-width: 0;
+          font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tf-m i { display: none; font-style: normal; }
+  .tf-m.s-pagata { background: var(--fatto-chiaro); color: var(--fatto); }
+  .tf-m.s-aperta { background: #FCE3C4; color: #8A4B00; font-weight: 600; }
+  .tf-m.s-dafare { background: var(--rosso-chiaro); color: var(--rosso); font-size: 12px; }
+  .tf-m.s-niente { background: #E9ECEF; color: transparent; }
+  .tf-m.s-vuota { background: none; border: 1px dashed var(--linea); color: transparent; }
+  .tf-m.scelta { outline: 2px solid var(--inchiostro); outline-offset: 1px; }
+  .tf-tot { text-align: right; font-size: 14px; color: #8A4B00; font-weight: 600; }
+  .tf-pannello { grid-column: 1 / -1; background: #F7F9FA; border: 1px solid var(--linea-chiara); border-radius: 10px;
+                 padding: 12px 14px; margin: 6px 0 4px; font-size: 15px; }
+  .tf-ptesta { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-bottom: 6px; }
+  .tf-pannello p { margin: 0 0 6px; }
+  .tf-fattura + .tf-fattura { border-top: 1px solid var(--linea); padding-top: 10px; margin-top: 10px; }
+  .tf-fattura p { margin: 0 0 4px; }
+  .tf-vecchie { padding: 4px 14px 12px; }
+  .tf-vecchie .tf-fattura { padding-top: 10px; }
+  .tf-emetti .fat-mesi { grid-column: 1 / -1; margin-top: 0; }
+  .tf-gia { display: flex !important; align-items: center; gap: 6px; font-size: 14px !important; color: var(--inchiostro) !important; }
+  .tf-gia input { width: 18px; height: 18px; accent-color: var(--fatto); }
+  @media (max-width: 760px) {
+    .tf-amm-testa, .tf-intestazione { display: none; }
+    .tf-amm-riga { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px 12px; padding: 12px 14px; }
+    .tf-amm-riga > b { grid-column: 1 / -1; font-size: 16px; }
+    .tf-amm-riga .tf-c { text-align: left; }
+    .tf-amm-riga .tf-c:empty { display: none; }
+    .tf-amm small, .tf-amm small.solo-tel { display: inline; }
+    .tf-riga { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; padding: 10px; }
+    .tf-nome { grid-column: 1 / 5; }
+    .tf-tot { grid-column: 5 / 7; grid-row: 1; align-self: start; padding-top: 3px; }
+    .tf-m { height: 42px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; font-size: 13px; }
+    .tf-m i { display: block; font-size: 10.5px; font-weight: 400; color: var(--grigio); }
+    .tf-m.s-niente, .tf-m.s-vuota { color: transparent; }
+    .tf-comandi { justify-content: flex-start; }
+    .fat-testa .ced-testa { flex-direction: column; align-items: flex-start; }
+  }
   .avviso-numero { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--linea-chiara); }
   .avviso-numero label { font-size: 13px; color: var(--grigio); }
   .avviso-numero .cas { display: block; width: 150px; text-align: left; margin-top: 3px; }
@@ -467,7 +543,7 @@ var CAL = null;                   /* la scheda Calendario: servizi a calendario 
 var MOD = {};                     /* modifiche non ancora salvate, persona per persona */
 var STATO = { mese: null, scheda: 'persone', aperti: {}, mesiDep: 3, moduli: {}, rileggi: false, ced: null, canoni: null, ordine: 'nome',
               categoria: 'tutti', periodo: 6,
-              gruppoFat: 'amministratore', fatModifica: null, calOp: 'tutti', calTipo: 'tutti',
+              gruppoFat: 'amministratore', fatModifica: null, fatAmm: null, fatMostra: 'tutto', fatCella: null, fatEmetti: false, calOp: 'tutti', calTipo: 'tutti',
               calForm: null, calFatto: null };
 
 var SVG_SPUNTA = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" ' +
@@ -1943,7 +2019,7 @@ function schedaCliente(l, k) {
     h += '<p class="cliente-riga"><span class="segnale">Da incassare:</span> ' + l.aperte.map(function (f) {
       return (f.numero ? 'n. ' + esc(f.numero) + ' ' : '') + (f.servizio ? esc(f.servizio.toLowerCase()) + ' ' : '') + testoMesi(f.mesi) +
              (f.importo !== null ? ', ' + eur(f.importo) : '') + (f.giorni ? ' (' + f.giorni + ' giorni)' : '');
-    }).join('; ') + '. <button class="leggero" onclick="scegliScheda(\'fatture\')">Apri le fatture</button></p>';
+    }).join('; ') + '. <button class="leggero" onclick="apriFattureDi(\'' + esc(q(l.luogo)) + '\')">Apri le fatture</button></p>';
   }
   return h + '</div>';
 }
@@ -1976,201 +2052,392 @@ function testoMesi(mesi) {
 
 
 /* ======================================================================
-   SCHEDA FATTURE: chi deve ancora pagare, cosa c'e' da fatturare
+   SCHEDA FATTURE: come il vecchio Excel, ma un amministratore alla volta.
+   In cima chi deve pagare (una riga per amministratore). Scelto uno, o
+   cercato un cliente, si vedono i suoi clienti con i 12 mesi a colori:
+   verde pagata, arancione da incassare, rosso da fare, grigio niente.
+   Toccando un mese: il dettaglio e le azioni (pagata, emetti, cambia).
+   Gli stessi dati del foglio "Tabella fatture" (Prospetti.gs).
    ====================================================================== */
 
-function caricaFatture() {
+var MESI_BREVI = ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'];
+var MESI_NOMI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+/* quanti mesi proporre insieme, da come si fattura il cliente */
+var MESI_PER_FATTURA = { mensile: 1, bimestrale: 2, trimestrale: 3, semestrale: 6, annuale: 12, 'a intervento': 1 };
+
+function caricaFatture(anno) {
   document.getElementById('elenco').innerHTML = '<div class="attesa">Carico le fatture…</div>';
-  api('master.fatture', { k: CHIAVE }).then(function (d) {
-    FAT = d; if (STATO.scheda === 'fatture') disegnaElenco();
+  api('master.tabellaFatture', { k: CHIAVE, anno: anno || (FAT && FAT.anno) || '' }).then(function (d) {
+    FAT = preparaFatture(d); if (STATO.scheda === 'fatture') disegnaElenco();
   }).catch(function (e) {
-    document.getElementById('elenco').innerHTML = '<div class="errore">' + esc(e.message) +
+    /* pagina nuova con lo script Google ancora vecchio */
+    var msg = /non riconosciuta/i.test(e.message)
+      ? 'Per questa scheda serve lo script Google aggiornato (file Prospetti, Fatture e App della correzione 16): poi Gestisci deployment ▸ matita ▸ Nuova versione.'
+      : e.message;
+    document.getElementById('elenco').innerHTML = '<div class="errore">' + esc(msg) +
       ' <button class="bott" onclick="caricaFatture()">Riprova</button></div>';
   });
 }
 
-function importoFattura(f) { return f.importo !== null && !f.importoParziale ? f.importo : (f.importoStimato || 0); }
-function cercaFattura(f) { return corrisponde([f.luogo, f.amministratore || '', f.numero || '', f.servizio || ''].join(' ')); }
+/* le righe in fila (r.i), con le fatture aperte e i mesi da fare di ognuna */
+function preparaFatture(d) {
+  d.righe = [];
+  d.gruppi.forEach(function (g) {
+    g.righe.forEach(function (r) {
+      r.amministratore = g.amministratore; r.i = d.righe.length; d.righe.push(r);
+      r.aperte = []; r.dafare = 0;
+      r.mesi.forEach(function (c) {
+        if (c.s === 'dafare') r.dafare++;
+        c.f.forEach(function (n) { if (!d.fatture[n].pagata && r.aperte.indexOf(n) < 0) r.aperte.push(n); });
+      });
+    });
+  });
+  return d;
+}
+
+function nomeAmm(a) { return a || 'Senza amministratore'; }
 
 function elencoFatture() {
   if (!FAT) return '<div class="attesa">Carico le fatture…</div>';
+  var cerca = document.getElementById('cerca').value.trim();
+  var h = testaFatture();
+  if (STATO.fatAmm === null && !cerca) return h + elencoAmministratori();
+  return h + grigliaFatture(cerca);
+}
+
+function testaFatture() {
   var t = FAT.totali;
-  var aperte = FAT.aperte.filter(cercaFattura), daFare = FAT.daFatturare.filter(cercaFattura), pagate = FAT.pagate.filter(cercaFattura);
-  var h = '<div class="ced fat-testa"><div class="ced-testa"><div><span class="nota">Da incassare</span>' +
-    '<p class="fat-grande num">' + eur(t.daIncassare) + '</p></div>' +
-    '<button class="bott" onclick="scaricaAperte()"' + (t.aperte ? '' : ' disabled') + '>Scarica Excel</button></div>' +
+  return '<div class="ced fat-testa"><div class="ced-testa"><div><span class="nota">Da incassare, tutti gli anni</span>' +
+    '<p class="fat-grande num">' + eur(t.daIncassare) + '</p>' +
     '<p class="nota">' + (t.aperte ? plurale(t.aperte, 'fattura emessa e non pagata', 'fatture emesse e non pagate') +
-      (t.piuVecchia !== null ? ', la più vecchia di ' + plurale(t.piuVecchia, 'giorno', 'giorni') : '') + '.' : 'Nessuna fattura da incassare.') +
-    (t.daFatturare ? ' ' + (t.daFatturare === 1 ? 'Un cliente ha' : t.daFatturare + ' clienti hanno') + ' mesi ancora da fatturare.' : '') + '</p></div>';
+      (t.piuVecchia ? ', la più vecchia di ' + plurale(t.piuVecchia, 'giorno', 'giorni') : '') : 'Nessuna fattura da incassare') +
+    (t.mesiDaFare ? '. Nel ' + FAT.anno + ' ' + plurale(t.mesiDaFare, 'mese è', 'mesi sono') + ' ancora da fatturare' : '') + '.</p></div>' +
+    '<div class="tf-comandi"><label class="nota">Anno <select class="cas tf-sel" aria-label="Anno" onchange="cambiaAnnoFatture(this.value)">' +
+      FAT.anni.map(function (a) { return '<option' + (a === FAT.anno ? ' selected' : '') + '>' + a + '</option>'; }).join('') + '</select></label>' +
+    '<button class="bott" onclick="scaricaAperte()"' + (t.aperte ? '' : ' disabled') + '>Scarica Excel</button></div></div></div>';
+}
 
-  /* --- da incassare --- */
-  h += '<h2 class="fat-titolo">Da incassare</h2>';
-  if (FAT.aperte.length) {
-    h += '<div class="ordina" role="group" aria-label="Raggruppa"><span class="nota">Raggruppa per</span>' +
-      [['amministratore', 'amministratore'], ['cliente', 'cliente']].map(function (o) {
-        return '<button class="pill" aria-pressed="' + (STATO.gruppoFat === o[0]) + '" onclick="STATO.gruppoFat=\'' + o[0] + '\'; disegnaElenco()">' + o[1] + '</button>';
-      }).join('') + '</div>';
+/* ---- chi deve pagare: una riga per amministratore ---- */
+function riepilogoAmministratori() {
+  var x = {};
+  var prendi = function (a) { return x[a] || (x[a] = { nome: a, clienti: {}, importo: 0, fatture: 0, giorni: 0, dafare: 0 }); };
+  FAT.righe.forEach(function (r) { var y = prendi(r.amministratore); y.clienti[r.luogo] = true; y.dafare += r.dafare; });
+  Object.keys(FAT.perAmministratore).forEach(function (a) {
+    var p = FAT.perAmministratore[a], y = prendi(a);
+    y.importo = p.importo; y.fatture = p.fatture; y.giorni = p.giorni;
+  });
+  FAT.altriAnni.forEach(function (n) { prendi(FAT.fatture[n].amministratore || '').clienti[FAT.fatture[n].luogo] = true; });
+  return Object.keys(x).map(function (a) { x[a].nClienti = Object.keys(x[a].clienti).length; return x[a]; })
+    .sort(function (a, b) { return (b.importo - a.importo) || (b.dafare - a.dafare) || (a.nome.toUpperCase() < b.nome.toUpperCase() ? -1 : 1); });
+}
+
+function elencoAmministratori() {
+  var lista = riepilogoAmministratori();
+  if (!lista.length) return '<div class="vuoto">Nessuna fattura e niente da fatturare nel ' + FAT.anno + '.</div>';
+  return '<h2 class="fat-titolo">Chi deve pagare</h2>' +
+    '<p class="nota">Tocca un amministratore per vedere i suoi clienti mese per mese. Per un cliente solo, scrivi il nome in «Cerca».</p>' +
+    '<div class="tf-amm">' +
+    '<div class="tf-amm-riga tf-amm-testa" aria-hidden="true"><span>Amministratore</span><span>Clienti</span><span>Da incassare</span><span>La più vecchia</span><span>Da fare nel ' + FAT.anno + '</span></div>' +
+    lista.map(function (a) {
+      return '<button class="tf-amm-riga' + (a.importo || a.dafare ? '' : ' spento') + '" onclick="scegliAmministratore(\'' + esc(q(a.nome)) + '\')">' +
+        '<b>' + esc(nomeAmm(a.nome)) + '</b>' +
+        '<span class="tf-c">' + plurale(a.nClienti, 'cliente', 'clienti') + '</span>' +
+        '<span class="tf-c num">' + (a.importo ? '<b class="arancio-t">' + eur(a.importo) + '</b><small>' + plurale(a.fatture, 'fattura', 'fatture') + '</small>'
+                                               : '<span class="verde-t">tutto pagato</span>') + '</span>' +
+        '<span class="tf-c' + (a.giorni >= 60 ? ' rosso-t' : '') + '">' + (a.importo ? '<small class="solo-tel">la più vecchia </small>' + plurale(a.giorni, 'giorno', 'giorni') : '') + '</span>' +
+        '<span class="tf-c' + (a.dafare ? ' rosso-t' : '') + '">' + (a.dafare ? plurale(a.dafare, 'mese', 'mesi') + '<small class="solo-tel"> da fare</small>' : '') + '</span>' +
+        '</button>';
+    }).join('') + '</div>';
+}
+
+function scegliAmministratore(nome) {
+  STATO.fatAmm = nome; STATO.fatCella = null; STATO.fatModifica = null; STATO.fatEmetti = false;
+  document.getElementById('cerca').value = '';
+  disegnaElenco();
+  var e = document.getElementById('elenco'); if (e && e.scrollIntoView) e.scrollIntoView({ block: 'start' });
+}
+function tuttiAmministratori() { scegliAmministratore(null); }
+function apriFattureDi(luogo) {
+  STATO.fatAmm = null; STATO.fatCella = null;
+  document.getElementById('cerca').value = luogo;
+  scegliScheda('fatture');
+}
+function cambiaAnnoFatture(a) { STATO.fatCella = null; STATO.fatModifica = null; caricaFatture(a); }
+
+/* ---- la tabella dei mesi ---- */
+function grigliaFatture(cerca) {
+  var amm = STATO.fatAmm;
+  var tutte = FAT.righe.filter(function (r) {
+    if (amm !== null && r.amministratore !== amm) return false;
+    if (!cerca) return true;
+    var numeri = [];
+    r.mesi.forEach(function (c) { c.f.forEach(function (n) { numeri.push(FAT.fatture[n].numero); }); });
+    return corrisponde([r.luogo, r.amministratore, r.servizio].concat(numeri).join(' '));
+  });
+  var righe = tutte.filter(function (r) {
+    return STATO.fatMostra === 'incassare' ? r.aperte.length > 0 : STATO.fatMostra === 'dafare' ? r.dafare > 0 : true;
+  });
+  var nomi = {};
+  FAT.righe.forEach(function (r) { nomi[r.amministratore] = true; });
+  Object.keys(FAT.perAmministratore).forEach(function (a) { nomi[a] = true; });
+  var h = '<div class="tf-barra"><button class="leggero" onclick="tuttiAmministratori()">Tutti gli amministratori</button>' +
+    '<select class="cas tf-sel" aria-label="Amministratore" onchange="scegliAmministratore(this.value === \'*\' ? null : this.value)">' +
+    '<option value="*"' + (amm === null ? ' selected' : '') + '>' + (cerca ? 'Tutti gli amministratori' : 'Scegli un amministratore') + '</option>' +
+    Object.keys(nomi).sort(function (a, b) { if (!a !== !b) return a ? -1 : 1; return a.toUpperCase() < b.toUpperCase() ? -1 : 1; }).map(function (a) {
+      return '<option value="' + esc(a) + '"' + (a === amm ? ' selected' : '') + '>' + esc(nomeAmm(a)) + '</option>';
+    }).join('') + '</select>' +
+    '<div class="ordina" role="group" aria-label="Mostra">' + [['tutto', 'Tutti'], ['incassare', 'Da incassare'], ['dafare', 'Da fare']].map(function (o) {
+      return '<button class="pill" aria-pressed="' + (STATO.fatMostra === o[0]) + '" onclick="STATO.fatMostra=\'' + o[0] + '\'; STATO.fatCella=null; disegnaElenco()">' + o[1] + '</button>';
+    }).join('') + '</div></div>';
+
+  if (amm !== null) {
+    var p = FAT.perAmministratore[amm] || { importo: 0, fatture: 0, giorni: 0 };
+    var nCli = {}, dafare = 0;
+    tutte.forEach(function (r) { nCli[r.luogo] = true; dafare += r.dafare; });
+    h += '<h2 class="fat-titolo">' + esc(nomeAmm(amm)) + '</h2><p class="tf-riassunto">' +
+      plurale(Object.keys(nCli).length, 'cliente', 'clienti') + '. ' +
+      (p.importo ? 'Da incassare <b class="arancio-t">' + eur(p.importo) + '</b> in ' + plurale(p.fatture, 'fattura', 'fatture') +
+                   ', la più vecchia di ' + plurale(p.giorni, 'giorno', 'giorni') + '. ' : 'Ha pagato tutto. ') +
+      (dafare ? '<span class="rosso-t">' + plurale(dafare, 'mese', 'mesi') + ' da fatturare</span> nel ' + FAT.anno + '.' : 'Niente da fatturare nel ' + FAT.anno + '.') + '</p>';
   }
-  if (!aperte.length) h += '<div class="vuoto">' + (FAT.aperte.length ? 'Nessuna fattura corrisponde alla ricerca.' : 'Nessuna fattura da incassare.') + '</div>';
-  else {
-    var gruppi = {}, ordine = [];
-    aperte.forEach(function (f) {
-      var g = STATO.gruppoFat === 'cliente' ? f.luogo : (f.amministratore || 'Senza amministratore');
-      if (!gruppi[g]) { gruppi[g] = { nome: g, fatture: [], totale: 0 }; ordine.push(g); }
-      gruppi[g].fatture.push(f); gruppi[g].totale += importoFattura(f);
+  h += '<div class="tf-legenda" aria-hidden="true"><span style="--c:var(--fatto-chiaro)">pagata</span><span style="--c:#FCE3C4">da incassare</span>' +
+       '<span style="--c:var(--rosso-chiaro)">da fare</span><span style="--c:#E9ECEF">niente da fatturare</span>' +
+       '<span class="tf-leg-testo">Tocca un mese per il dettaglio, un nome per pagare tutto insieme.</span></div>';
+
+  if (!righe.length) {
+    h += '<div class="vuoto">' + (tutte.length ? 'Nessun cliente con «' + { incassare: 'da incassare', dafare: 'da fare' }[STATO.fatMostra] + '».'
+                                               : cerca ? 'Nessun cliente corrisponde alla ricerca.' : 'Nessun cliente nel ' + FAT.anno + '.') + '</div>';
+  } else {
+    h += '<div class="tf"><div class="tf-riga tf-intestazione" aria-hidden="true"><span>Cliente</span>' +
+         MESI_BREVI.map(function (m) { return '<span>' + m + '</span>'; }).join('') + '<span>Da incassare</span></div>';
+    var gruppo = null;
+    righe.forEach(function (r) {
+      if (amm === null && r.amministratore !== gruppo) {
+        gruppo = r.amministratore;
+        h += '<button class="tf-gruppo" onclick="scegliAmministratore(\'' + esc(q(gruppo)) + '\')">' + esc(nomeAmm(gruppo)) + '<span class="leggero">solo questo</span></button>';
+      }
+      h += rigaFatture(r);
     });
-    ordine.sort(function (a, b) { return gruppi[b].totale - gruppi[a].totale; });
-    ordine.forEach(function (g) {
-      var x = gruppi[g];
-      h += '<div class="fat-gruppo"><div class="fat-gtesta"><b>' + esc(x.nome) + '</b><span class="num">' + eur(x.totale) +
-           (x.fatture.length > 1 ? '<small>' + x.fatture.length + ' fatture</small>' : '') + '</span></div>' +
-           x.fatture.map(function (f) { return rigaAperta(f); }).join('') + '</div>';
-    });
+    h += '</div>';
   }
-
-  /* --- da fatturare --- */
-  h += '<h2 class="fat-titolo">Da fatturare</h2>';
-  if (!daFare.length) h += '<div class="vuoto">' + (FAT.daFatturare.length ? 'Nessun cliente corrisponde alla ricerca.' : 'Tutto fatturato.') + '</div>';
-  daFare.forEach(function (x) { h += rigaDaFatturare(x, FAT.daFatturare.indexOf(x)); });
-
-  /* --- pagate di recente --- */
-  if (pagate.length) {
-    h += '<h2 class="fat-titolo">Pagate di recente</h2>' + pagate.map(function (f) {
-      var i = FAT.pagate.indexOf(f);
-      return '<div class="fat-riga pagata"><div><b>' + esc(f.luogo) + '</b><span class="nota">' + descrizioneFattura(f) + '</span></div>' +
-        '<div class="num">' + eur(importoFattura(f)) + '<small class="verde-t">pagata il ' + ggmmaa(f.pagataIl) + '</small></div>' +
-        '<div class="fat-azioni"><button class="bott" onclick="riapriFattura(' + i + ', this)">Riapri</button></div></div>';
-    }).join('');
+  /* le fatture degli anni prima, ancora da incassare */
+  var vecchie = FAT.altriAnni.filter(function (n) {
+    var f = FAT.fatture[n];
+    return (amm === null || (f.amministratore || '') === amm) && (!cerca || corrisponde([f.luogo, f.amministratore, f.numero].join(' ')));
+  });
+  if (vecchie.length) {
+    h += '<h2 class="fat-titolo">Da incassare degli altri anni</h2><div class="tf tf-vecchie">' + vecchie.map(function (n) {
+      return '<div class="tf-fattura">' + testoFattura(FAT.fatture[n], true) + bottoniFattura(n) + (STATO.fatModifica === n ? moduloModifica(n) : '') + '</div>';
+    }).join('') + '</div>';
   }
   return h;
 }
 
-function descrizioneFattura(f) {
-  return [f.servizio ? esc(f.servizio) : '', f.numero ? esc(f.documento === 'Fattura' ? 'n. ' : f.documento.toLowerCase() + ' ') + esc(f.numero)
-                                                     : esc(f.documento === 'Fattura' ? 'senza numero' : f.documento.toLowerCase()),
-          esc(testoMesi(f.mesi))].filter(function (x) { return x; }).join(', ');
+function etichettaCella(r, c, i) {
+  var m = MESI_NOMI[i] + ' ' + FAT.anno + ': ';
+  if (c.f.length) return m + c.f.map(function (n) { var f = FAT.fatture[n]; return titoloFattura(f) + (f.pagata ? ', pagata' : ', da incassare'); }).join('; ');
+  return m + ({ dafare: 'da fatturare', niente: 'niente da fatturare', vuota: 'non ancora' }[c.s] || '');
 }
 
-function rigaAperta(f) {
-  var i = FAT.aperte.indexOf(f), aperta = STATO.fatModifica === f.chiave;
-  var vecchia = f.giorni !== null && f.giorni >= 60;
-  var h = '<div class="fat-riga' + (aperta ? ' aperta' : '') + '"><div>' +
-    (STATO.gruppoFat === 'cliente' ? '' : '<b>' + esc(f.luogo) + '</b>') +
-    '<span class="nota">' + descrizioneFattura(f) + '</span>' +
-    (f.emessaIl ? '<span class="fat-giorni' + (vecchia ? ' rosso-t' : '') + '">emessa il ' + ggmmaa(f.emessaIl) +
-      (f.giorni ? ', ' + plurale(f.giorni, 'giorno', 'giorni') + ' fa' : ', oggi') + '</span>' : '') +
-    (f.note ? '<span class="nota">' + esc(f.note) + '</span>' : '') + '</div>' +
-    '<div class="num">' + (f.importo !== null && !f.importoParziale ? eur(f.importo) :
-       '<span title="Importo non scritto: stimato dal canone">circa ' + eur(f.importoStimato || 0) + '</span>') + '</div>' +
-    '<div class="fat-azioni"><button class="bott primo" onclick="pagaFattura(' + i + ', this)">Pagata</button>' +
-    '<button class="bott" onclick="STATO.fatModifica=' + (aperta ? 'null' : '\'' + q(f.chiave) + '\'') + '; disegnaElenco()">' + (aperta ? 'Chiudi' : 'Modifica') + '</button></div>';
-  if (aperta) {
-    h += '<div class="modulo fat-modulo">' +
-      '<label>Numero<input class="cas" id="fm-num" value="' + esc(f.numero || '') + '"></label>' +
-      '<label>Documento<select class="cas" id="fm-doc">' + FAT.documenti.map(function (d) {
-        return '<option' + (d === f.documento ? ' selected' : '') + '>' + d + '</option>'; }).join('') + '</select></label>' +
-      '<label>Emessa il<input class="cas" type="date" id="fm-data" value="' + esc(f.emessaIl || '') + '"></label>' +
-      f.mesi.map(function (m, j) {
-        return '<label>Importo ' + esc(m.split(' ')[0]) + ' (€)<input class="cas" type="number" step="0.01" min="0" id="fm-imp' + j + '" data-mese="' + esc(m) + '"></label>';
-      }).join('') +
-      '<label>Note<input class="cas" id="fm-note" value="' + esc(f.note || '') + '"></label>' +
-      '<div class="fat-bottoni"><button class="bott primo" onclick="modificaFattura(' + i + ', this)">Salva</button>' +
-      '<button class="bott rosso" onclick="togliFattura(' + i + ', this)">Togli la fattura</button></div></div>' +
-      '<p class="nota">Lascia vuoti gli importi che non cambi. «Togli la fattura» la rimette tra quelle da fare.</p>';
+function rigaFatture(r) {
+  var sc = STATO.fatCella, aperta = sc && sc.r === r.i;
+  var info = [r.fatturazione, r.canone !== null ? eur(r.canone) + (r.servizio ? ({ intervento: ' a intervento', mese: ' al mese', trimestre: ' al trimestre', anno: ' all\'anno' }[r.prezzoPer] || '') : ' al mese') : ''];
+  var h = '<div class="tf-riga' + (aperta ? ' aperta' : '') + '" id="tf' + r.i + '">' +
+    '<button class="tf-nome" aria-expanded="' + !!(aperta && sc.m === null) + '" onclick="apriCellaFattura(' + r.i + ', null)"><b>' + esc(r.luogo) +
+      (r.servizio ? ' <span class="tf-serv">' + esc(r.servizio.toLowerCase()) + '</span>' : '') + '</b>' +
+      '<small>' + esc(info.filter(function (x) { return x; }).join(', ')) + '</small></button>' +
+    r.mesi.map(function (c, i) {
+      return '<button class="tf-m s-' + c.s + (aperta && sc.m === i ? ' scelta' : '') + '" aria-label="' + esc(etichettaCella(r, c, i)) +
+             '" onclick="apriCellaFattura(' + r.i + ', ' + i + ')"><i>' + MESI_BREVI[i] + '</i>' + esc(c.s === 'dafare' ? 'da fare' : c.t) + '</button>';
+    }).join('') +
+    '<span class="tf-tot num">' + (r.daIncassare ? eur(r.daIncassare) : '') + '</span>';
+  if (aperta) h += sc.m === null ? pannelloCliente(r) : pannelloMese(r, sc.m);
+  return h + '</div>';
+}
+
+function apriCellaFattura(ri, m) {
+  var sc = STATO.fatCella;
+  STATO.fatCella = (sc && sc.r === ri && sc.m === m) ? null : { r: ri, m: m };
+  STATO.fatModifica = null; STATO.fatEmetti = false;
+  disegnaElenco();
+}
+function chiudiPannelloFattura() { STATO.fatCella = null; STATO.fatModifica = null; disegnaElenco(); }
+
+function titoloFattura(f) {
+  var d = f.documento || 'Fattura';
+  return d + (f.numero ? ' n. ' + f.numero : ' senza numero');
+}
+
+function testoFattura(f, conCliente) {
+  return '<p><b>' + (conCliente ? esc(f.luogo) + (f.servizio ? ', ' + esc(f.servizio.toLowerCase()) : '') + ': ' : '') + esc(titoloFattura(f)) + '</b> di ' +
+    esc(testoMesi(f.mesi)) + ', ' + (f.stimato ? 'circa ' : '') + eur(f.importo) + '</p>' +
+    '<p class="nota">' + (f.emessaIl ? 'Emessa il ' + ggmmaa(f.emessaIl) + '. ' : '') +
+    (f.pagata ? '<span class="verde-t">Pagata' + (f.pagataIl ? ' il ' + ggmmaa(f.pagataIl) : '') + '.</span>'
+              : '<span class="' + (f.giorni >= 60 ? 'rosso-t' : 'arancio-t') + '">Da incassare' + (f.giorni ? ' da ' + plurale(f.giorni, 'giorno', 'giorni') : '') + '.</span>') +
+    (f.stimato ? ' Importo stimato dal canone.' : '') + (f.note ? ' ' + esc(f.note) : '') + '</p>';
+}
+
+function bottoniFattura(n) {
+  var f = FAT.fatture[n];
+  return '<div class="fat-bottoni">' + (f.pagata
+      ? '<button class="bott" onclick="opFattura(' + n + ', \'riapri\', this)">Rimetti da incassare</button>'
+      : '<button class="bott primo" onclick="opFattura(' + n + ', \'paga\', this)">Pagata</button>') +
+    '<button class="bott" onclick="STATO.fatModifica=' + (STATO.fatModifica === n ? 'null' : n) + '; disegnaElenco()">' + (STATO.fatModifica === n ? 'Chiudi' : 'Cambia') + '</button></div>';
+}
+
+function pannelloMese(r, i) {
+  var c = r.mesi[i], mese = MESI_NOMI[i] + ' ' + FAT.anno;
+  var h = '<div class="tf-pannello"><div class="tf-ptesta"><b>' + esc(r.luogo) + (r.servizio ? ', ' + esc(r.servizio.toLowerCase()) : '') + ', ' + mese + '</b>' +
+          '<button class="leggero" onclick="chiudiPannelloFattura()">Chiudi</button></div>';
+  if (c.f.length) {
+    h += c.f.map(function (n) { return '<div class="tf-fattura">' + testoFattura(FAT.fatture[n]) + bottoniFattura(n) + (STATO.fatModifica === n ? moduloModifica(n) : '') + '</div>'; }).join('');
+  } else if (c.s === 'dafare') {
+    h += '<p>Da fatturare: <b>' + eur(c.d.importo) + '</b>' + (c.d.stimato ? ' (manca il canone: scrivilo in Lavori ▸ Canoni e categorie)' : '') + '.</p>' + moduloEmetti(r, i);
+  } else {
+    h += '<p class="nota">' + (c.s === 'niente' ? 'Niente da fatturare in ' + mese + '.' : 'Il mese non è ancora finito.') + '</p>' +
+      (STATO.fatEmetti ? moduloEmetti(r, i) : '<button class="leggero" onclick="STATO.fatEmetti=true; disegnaElenco()">Registra lo stesso una fattura per ' + mese + '</button>');
   }
   return h + '</div>';
 }
 
-/* quanti mesi proporre insieme, da come si fattura il cliente */
-var MESI_PER_FATTURA = { mensile: 1, bimestrale: 2, trimestrale: 3, semestrale: 6, annuale: 12, 'a intervento': 1 };
-function rigaDaFatturare(x, i) {
-  var n = MESI_PER_FATTURA[String(x.fatturazione || '').toLowerCase()] || x.mesi.length;
-  var h = '<div class="fat-riga dafare"><div><b>' + esc(x.luogo) + '</b><span class="nota">' +
-    [x.servizio ? esc(x.servizio) : 'Pulizia e canone', x.amministratore ? esc(x.amministratore) : '',
-     x.fatturazione ? esc(x.fatturazione.toLowerCase()) : ''].filter(function (y) { return y; }).join(', ') + '</span>' +
-    '<div class="fat-mesi">' + x.mesi.map(function (m, j) {
-      return '<label class="fat-mese"><input type="checkbox" id="dm' + i + '-' + j + '"' + (j < n ? ' checked' : '') + '>' +
-        '<span>' + esc(m.mese) + '</span><input class="cas" type="number" step="0.01" min="0" id="di' + i + '-' + j + '" value="' +
-        (m.importo || '') + '" placeholder="importo" aria-label="Importo ' + esc(m.mese) + '"></label>';
-    }).join('') + '</div></div>' +
-    '<div class="fat-emetti"><label>Numero<input class="cas" id="dn' + i + '" autocomplete="off"></label>' +
-    '<label>Documento<select class="cas" id="dd' + i + '">' + FAT.documenti.map(function (d) {
-      return '<option' + (semplificaTesto(x.fatturazione) === 'ricevuta' && d === 'Ricevuta' ? ' selected' : '') + '>' + d + '</option>'; }).join('') + '</select></label>' +
-    '<button class="bott primo" onclick="emettiFattura(' + i + ', this)">Emetti</button></div></div>';
-  return h;
+function pannelloCliente(r) {
+  var tot = r.aperte.reduce(function (t, n) { return t + FAT.fatture[n].importo; }, 0);
+  return '<div class="tf-pannello"><div class="tf-ptesta"><b>' + esc(r.luogo) + (r.servizio ? ', ' + esc(r.servizio.toLowerCase()) : '') + '</b>' +
+    '<button class="leggero" onclick="chiudiPannelloFattura()">Chiudi</button></div>' +
+    '<p class="nota">' + esc(nomeAmm(r.amministratore)) + (r.fatturazione ? ', si fattura ' + esc(r.fatturazione.toLowerCase()) : '') + '.</p>' +
+    '<p>Nel ' + FAT.anno + ': fatturato ' + eur(r.fatturato) + ', incassato ' + eur(r.incassato) +
+    (r.daIncassare ? ', da incassare <b class="arancio-t">' + eur(r.daIncassare) + '</b>' : '') + '.</p>' +
+    (r.aperte.length ? '<div class="fat-bottoni"><button class="bott primo" onclick="pagaTutteRiga(' + r.i + ', this)">Segna pagate ' +
+      (r.aperte.length === 1 ? 'la fattura aperta' : 'tutte le ' + r.aperte.length + ' fatture aperte') + ' (' + eur(tot) + ')</button></div>'
+      : '<p class="verde-t">Nessuna fattura da incassare.</p>') +
+    '</div>';
 }
-function semplificaTesto(s) { return String(s || '').toLowerCase().trim(); }
 
+function moduloEmetti(r, i) {
+  var n = MESI_PER_FATTURA[String(r.fatturazione || '').toLowerCase()] || 1;
+  /* si propongono questo mese e i successivi da fare, quanti ne vanno in una fattura */
+  var scelti = {}, conta = 0;
+  for (var j = i; j < 12 && conta < n; j++) {
+    if (j === i || r.mesi[j].s === 'dafare') { scelti[j] = true; conta++; } else break;
+  }
+  var mesi = [];
+  r.mesi.forEach(function (c, j) { if (c.s === 'dafare' || j === i) mesi.push(j); });
+  var ricevuta = String(r.fatturazione || '').toLowerCase() === 'ricevuta';
+  return '<div class="modulo fat-modulo tf-emetti">' +
+    '<div class="fat-mesi">' + mesi.map(function (j) {
+      var c = r.mesi[j];
+      return '<label class="fat-mese"><input type="checkbox" id="te-m' + j + '"' + (scelti[j] ? ' checked' : '') + '><span>' + MESI_NOMI[j] + '</span>' +
+        '<input class="cas" type="number" step="0.01" min="0" id="te-i' + j + '" value="' + (c.d ? c.d.importo : '') + '" placeholder="importo" aria-label="Importo ' + MESI_NOMI[j] + '"></label>';
+    }).join('') + '</div>' +
+    '<label>Numero<input class="cas" id="te-num" autocomplete="off"></label>' +
+    '<label>Documento<select class="cas" id="te-doc">' + FAT.documenti.map(function (d) {
+      return '<option' + (ricevuta && d === 'Ricevuta' ? ' selected' : '') + '>' + d + '</option>'; }).join('') + '</select></label>' +
+    '<label>Emessa il<input class="cas" type="date" id="te-data" value="' + esc(FAT.oggi) + '"></label>' +
+    '<label class="tf-gia"><input type="checkbox" id="te-pagata"> già pagata</label>' +
+    '<div class="fat-bottoni"><button class="bott primo" onclick="emettiDaTabella(' + r.i + ', this)">Emetti</button></div></div>';
+}
+
+function moduloModifica(n) {
+  var f = FAT.fatture[n];
+  return '<div class="modulo fat-modulo">' +
+    '<label>Numero<input class="cas" id="fm-num" value="' + esc(f.numero || '') + '"></label>' +
+    '<label>Documento<select class="cas" id="fm-doc">' + FAT.documenti.map(function (d) {
+      return '<option' + (d === f.documento ? ' selected' : '') + '>' + d + '</option>'; }).join('') + '</select></label>' +
+    '<label>Emessa il<input class="cas" type="date" id="fm-data" value="' + esc(f.emessaIl || '') + '"></label>' +
+    f.mesi.map(function (m, j) {
+      return '<label>Importo ' + esc(m.split(' ')[0]) + ' (€)<input class="cas" type="number" step="0.01" min="0" id="fm-imp' + j + '" placeholder="uguale"></label>';
+    }).join('') +
+    '<label>Note<input class="cas" id="fm-note" value="' + esc(f.note || '') + '"></label>' +
+    '<div class="fat-bottoni"><button class="bott primo" onclick="salvaModificaFattura(' + n + ', this)">Salva</button>' +
+    '<button class="bott rosso" onclick="togliFatturaTabella(' + n + ', this)">Togli la fattura</button></div></div>' +
+    '<p class="nota">Lascia vuoti gli importi che non cambi. «Togli la fattura» rimette i mesi tra quelli da fare.</p>';
+}
+
+/* ---- le azioni: tutte tornano la tabella nuova ---- */
 function dopoFattura(r, messaggio) {
-  FAT = r; STATO.fatModifica = null; STATO.rileggi = true;
+  FAT = preparaFatture(r); STATO.fatModifica = null; STATO.fatEmetti = false; STATO.rileggi = true;
   disegnaElenco();
   if (messaggio) dici(messaggio);
 }
 
-function emettiFattura(i, b) {
-  var x = FAT.daFatturare[i], mesi = [];
-  x.mesi.forEach(function (m, j) {
-    if (document.getElementById('dm' + i + '-' + j).checked) mesi.push({ mese: m.mese, importo: document.getElementById('di' + i + '-' + j).value });
-  });
-  if (!mesi.length) return dici('Spunta almeno un mese.', true);
-  var numero = document.getElementById('dn' + i).value.trim();
+function opFattura(n, op, b) {
+  var f = FAT.fatture[n], fine = inViaggio(b, 'Salvo…');
+  api('master.fattura', { k: CHIAVE, anno: FAT.anno, op: op, righe: f.righe }).then(function (r) {
+    dopoFattura(r, titoloFattura(f) + ' di ' + f.luogo + (op === 'paga' ? ': pagata.' : ': di nuovo da incassare.'));
+  }).catch(function (e) { fine(); dici('Non ho salvato: ' + e.message, true); });
+}
+
+function pagaTutteRiga(ri, b) {
+  var r = FAT.righe[ri], righe = [];
+  var tot = r.aperte.reduce(function (t, n) { return t + FAT.fatture[n].importo; }, 0);
+  if (r.aperte.length > 1 && !confirm('Segno pagate ' + r.aperte.length + ' fatture di ' + r.luogo + ' (' + eur(tot) + ')?')) return;
+  r.aperte.forEach(function (n) { righe = righe.concat(FAT.fatture[n].righe); });
   var fine = inViaggio(b, 'Salvo…');
-  api('master.fattura', { k: CHIAVE, op: 'emetti', luogo: x.luogo, servizio: x.servizio, mesi: mesi, numero: numero,
-                          documento: document.getElementById('dd' + i).value }).then(function (r) {
-    dopoFattura(r, (numero ? 'Fattura ' + numero : 'Fattura') + ' di ' + x.luogo + ' registrata: ora è tra quelle da incassare.');
+  api('master.fattura', { k: CHIAVE, anno: FAT.anno, op: 'paga', righe: righe }).then(function (x) {
+    dopoFattura(x, r.luogo + ': ' + (r.aperte.length === 1 ? 'fattura pagata.' : r.aperte.length + ' fatture pagate.'));
   }).catch(function (e) { fine(); dici('Non ho salvato: ' + e.message, true); });
 }
 
-function pagaFattura(i, b) {
-  var f = FAT.aperte[i], fine = inViaggio(b, 'Salvo…');
-  api('master.fattura', { k: CHIAVE, op: 'paga', righe: f.righe }).then(function (r) {
-    dopoFattura(r, (f.numero ? 'La ' + f.numero : 'La fattura') + ' di ' + f.luogo + ' è pagata.');
+function emettiDaTabella(ri, b) {
+  var r = FAT.righe[ri], mesi = [];
+  for (var j = 0; j < 12; j++) {
+    var c = document.getElementById('te-m' + j);
+    if (c && c.checked) mesi.push({ mese: MESI_NOMI[j] + ' ' + FAT.anno, importo: document.getElementById('te-i' + j).value });
+  }
+  if (!mesi.length) return dici('Spunta almeno un mese.', true);
+  var numero = document.getElementById('te-num').value.trim(), pagata = document.getElementById('te-pagata').checked;
+  var fine = inViaggio(b, 'Salvo…');
+  api('master.fattura', { k: CHIAVE, anno: FAT.anno, op: 'emetti', luogo: r.luogo, servizio: r.servizio, mesi: mesi, numero: numero,
+                          documento: document.getElementById('te-doc').value, data: document.getElementById('te-data').value,
+                          pagata: pagata }).then(function (x) {
+    dopoFattura(x, (numero ? 'Fattura ' + numero : 'Fattura') + ' di ' + r.luogo + ' registrata' + (pagata ? ', già pagata.' : ': ora è da incassare.'));
   }).catch(function (e) { fine(); dici('Non ho salvato: ' + e.message, true); });
 }
 
-function riapriFattura(i, b) {
-  var f = FAT.pagate[i], fine = inViaggio(b, 'Salvo…');
-  api('master.fattura', { k: CHIAVE, op: 'riapri', righe: f.righe }).then(function (r) {
-    dopoFattura(r, 'Rimessa tra quelle da incassare.');
-  }).catch(function (e) { fine(); dici('Non ho salvato: ' + e.message, true); });
-}
-
-function modificaFattura(i, b) {
-  var f = FAT.aperte[i], importi = {};
+function salvaModificaFattura(n, b) {
+  var f = FAT.fatture[n], importi = {};
   f.mesi.forEach(function (m, j) { var v = document.getElementById('fm-imp' + j).value.trim(); if (v !== '') importi[m] = v; });
   var fine = inViaggio(b, 'Salvo…');
-  api('master.fattura', { k: CHIAVE, op: 'modifica', righe: f.righe, numero: document.getElementById('fm-num').value.trim(),
+  api('master.fattura', { k: CHIAVE, anno: FAT.anno, op: 'modifica', righe: f.righe, numero: document.getElementById('fm-num').value.trim(),
                           documento: document.getElementById('fm-doc').value, data: document.getElementById('fm-data').value,
                           note: document.getElementById('fm-note').value.trim(), importi: importi }).then(function (r) {
     dopoFattura(r, 'Fattura aggiornata.');
   }).catch(function (e) { fine(); dici('Non ho salvato: ' + e.message, true); });
 }
 
-function togliFattura(i, b) {
-  var f = FAT.aperte[i];
+function togliFatturaTabella(n, b) {
+  var f = FAT.fatture[n];
   if (!confirm('Tolgo ' + (f.numero ? 'la fattura ' + f.numero : 'questa fattura') + ' di ' + f.luogo + '? I mesi tornano da fatturare.')) return;
   var fine = inViaggio(b, 'Tolgo…');
-  api('master.fattura', { k: CHIAVE, op: 'togli', righe: f.righe }).then(function (r) {
+  api('master.fattura', { k: CHIAVE, anno: FAT.anno, op: 'togli', righe: f.righe }).then(function (r) {
     dopoFattura(r, 'Tolta: i mesi sono di nuovo da fatturare.');
   }).catch(function (e) { fine(); dici('Non ho tolto: ' + e.message, true); });
 }
 
-/* Excel: le fatture da incassare, per i solleciti */
+/* Excel: le fatture da incassare di quello che stai guardando (un amministratore, una ricerca, o tutte), per i solleciti */
 function scaricaAperte() {
   var dec = function (v) { return (Math.round((v || 0) * 100) / 100).toFixed(2).replace('.', ','); };
   var cs = function (v) { v = String(v === null || v === undefined ? '' : v); return /[";\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  var cerca = document.getElementById('cerca').value.trim(), amm = STATO.fatAmm;
+  var ammDi = {};
+  FAT.righe.forEach(function (r) { ammDi[r.luogo] = r.amministratore; });
   var righe = [['Amministratore', 'Cliente', 'Servizio', 'Documento', 'Numero', 'Mesi', 'Importo', 'Importo stimato', 'Emessa il', 'Giorni', 'Note']];
-  FAT.aperte.filter(cercaFattura).forEach(function (f) {
-    righe.push([f.amministratore || '', f.luogo, f.servizio || 'Pulizia', f.documento, f.numero || '', testoMesi(f.mesi),
-                dec(importoFattura(f)), f.importo === null || f.importoParziale ? 'si' : '', ggmmaa(f.emessaIl), f.giorni === null ? '' : f.giorni, f.note || '']);
+  FAT.fatture.forEach(function (f) {
+    if (f.pagata) return;
+    var a = f.amministratore !== undefined ? (f.amministratore || '') : (ammDi[f.luogo] || '');
+    if (amm !== null && a !== amm) return;
+    if (cerca && !corrisponde([f.luogo, a, f.numero, f.servizio].join(' '))) return;
+    righe.push([a, f.luogo, f.servizio || 'Pulizia', f.documento, f.numero || '', testoMesi(f.mesi), dec(f.importo),
+                f.stimato ? 'si' : '', ggmmaa(f.emessaIl), f.giorni === null ? '' : f.giorni, f.note || '']);
   });
+  if (righe.length < 2) return dici('Nessuna fattura da incassare in quello che stai guardando.', true);
   var testo = '﻿' + righe.map(function (r) { return r.map(cs).join(';'); }).join('\r\n');
-  var a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([testo], { type: 'text/csv;charset=utf-8' }));
-  a.download = 'fatture-da-incassare-' + FAT.oggi + '.csv';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
-  dici('Scaricato ' + a.download + ': si apre con Excel.');
+  var a2 = document.createElement('a');
+  a2.href = URL.createObjectURL(new Blob([testo], { type: 'text/csv;charset=utf-8' }));
+  a2.download = 'fatture-da-incassare' + (amm ? '-' + amm.toLowerCase().replace(/[^a-z0-9]+/g, '-') : '') + '-' + FAT.oggi + '.csv';
+  document.body.appendChild(a2); a2.click(); a2.remove();
+  setTimeout(function () { URL.revokeObjectURL(a2.href); }, 5000);
+  dici('Scaricato ' + a2.download + ': si apre con Excel.');
 }
 
 
