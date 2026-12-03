@@ -24,6 +24,8 @@
   1. carica()   chiede al foglio tipi di lavoro, luoghi e interventi del mese
   2. disegna()  costruisce la schermata
   3. salva()    manda l'intervento al foglio, che lo scrive nel Registro
+  In alto, le trappole e i giardini da fare nel mese (servizi.js): si
+  segnano con "Fatto", senza scrivere il pagamento.
 -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,11 +68,13 @@
     <p>Registra i tuoi interventi</p>
   </div>
   <div id="messaggio"></div>
+  <div id="servizi-box"></div>
   <div id="corpo"><p class="attesa">Carico i tuoi interventi…</p></div>
 </main>
 
 <script src="../config.js"></script>
 <script src="../comune.js"></script>
+<script src="../servizi.js"></script>
 <script>
 /* ================================================================
    VARIABILI GENERALI
@@ -118,6 +122,9 @@ function disegna(d) {
   D = d;
   if (d.messaggio) avvisa(d.messaggio, true);
   document.getElementById('nome').textContent = d.nome;
+  /* trappole e giardini da fare (servizi.js) */
+  mostraServizi(document.getElementById('servizi-box'), d.servizi,
+                { codice: CODICE, mese: d.mese, dopo: function (s) { D.servizi = s; disegnaElenco(); } });
 
   /* il modulo si disegna una volta sola, cosi' non si perde quello che si sta scrivendo */
   if (!document.getElementById('modulo')) {
@@ -172,8 +179,10 @@ function disegna(d) {
 /* L'elenco degli interventi del mese scelto, dal piu' recente. */
 function disegnaElenco() {
   var d = D, h = '';
-  h += '<div class="riepilogo"><b>' + eur(d.totale) + '</b><span>' +
+  var srv = d.servizi && d.servizi.mese === d.mese ? d.servizi : null;   /* ricariche e giardini del mese */
+  h += '<div class="riepilogo"><b>' + eur(d.totale + (srv ? srv.paga : 0)) + '</b><span>' +
        d.elenco.length + (d.elenco.length === 1 ? ' intervento' : ' interventi') +
+       (srv && srv.fatti.length ? ', ' + srv.fatti.length + ' da calendario' : '') +
        (d.daPrezzare ? ', ' + d.daPrezzare + ' da prezzare' : '') + '</span></div>';
 
   if (!d.elenco.length) {

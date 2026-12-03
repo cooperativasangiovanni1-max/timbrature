@@ -22,6 +22,13 @@
   Le voci corrette o aggiunte dall'ufficio (link master, Scheda) si vedono
   con il valore dell'ufficio e la scritta "corretto dall'ufficio": non si
   possono cambiare da qui.
+  Le spese sono una voce sola ("Tutte le spese del mese"): importo totale e,
+  nella descrizione, cosa si e' comprato e per quale lavoro.
+  I lavori a importo partono sempre con la casella vuota: il prezzo di
+  Assegnazioni si vede solo come "di solito 50,00 €", cosi' un lavoro del mese
+  prima non si ripresenta gia' scritto (e pagato due volte).
+
+  In alto, se ne ha, le trappole e i giardini da fare nel mese (servizi.js).
 
   Tre passaggi:
   1. carica()   chiede al foglio i lavori di questa persona e le ore timbrate
@@ -51,6 +58,7 @@
   .intest span:first-child { text-align: left; }
   .luogo { font-size: 16px; line-height: 1.25; font-weight: 500; }
   .voce { font-size: 13px; color: var(--grigio); margin-top: 2px; }
+  .solito { font-style: italic; }
   .calc { color: #7A6A2A; }
   .trovato { color: var(--verde); }
 
@@ -107,6 +115,7 @@
 
 <script src="../config.js"></script>
 <script src="../comune.js"></script>
+<script src="../servizi.js"></script>
 <script>
 /* ================================================================
    VARIABILI GENERALI
@@ -187,6 +196,9 @@ function disegna(d) {
     h += '<div class="avviso ok">Questo mese risulta già inviato. Puoi ancora correggerlo.</div>';
   }
 
+  /* --- trappole e giardini da fare (servizi.js) --- */
+  h += '<div id="servizi-box"></div>';
+
   /* --- quello che dicono le timbrature --- */
   h += riquadroTimbrature(d);
 
@@ -247,10 +259,13 @@ function disegna(d) {
       var r = x[0], i = x[1], et = esc(r.voce);
       if (r.soloDi) et += ' — solo ' + esc(r.soloDi);
       if (r.corretta) et += UFFICIO;
+      /* il prezzo di solito e' solo un promemoria: la casella resta vuota finche' non la scrivi */
+      if (r.solito && r.valore === '') et += '<br><span class="solito">di solito ' + eur(r.solito) + '</span>';
       h += '<div class="riga uno"><div><div class="luogo">' + esc(r.commessa) + '</div>' +
            '<div class="voce">' + et + '</div></div>' +
            '<input class="casella' + classeBlocco(r) + '" type="number" inputmode="decimal" min="0" step="0.5" id="v' + i +
-           '" value="' + (r.valore === '' ? '' : r.valore) + '" oninput="conta()" aria-label="Importo ' + esc(r.commessa) + '"' + blocco(r) + '></div>';
+           '" value="' + (r.valore === '' ? '' : r.valore) + '"' + (r.solito && r.valore === '' ? ' placeholder="€"' : '') +
+           ' oninput="conta()" aria-label="Importo ' + esc(r.commessa) + '"' + blocco(r) + '></div>';
     });
     h += '</div>';
   }
@@ -261,11 +276,14 @@ function disegna(d) {
          '<div class="intest uno"><span>Dove, e cosa hai comprato</span><span>Importo €</span></div>';
     spe.forEach(function (x) {
       var r = x[0], i = x[1];
-      h += '<div class="riga uno"><div><div class="luogo">' + esc(nomeLuogo(r.commessa)) + '</div>' +
+      /* la voce Spese unica (Spese generali): tutte le spese del mese, con cosa e per quale lavoro */
+      var unica = r.commessa === '(voci generali)' && r.voce === 'Spese';
+      h += '<div class="riga uno"><div><div class="luogo">' + (unica ? 'Tutte le spese del mese' : esc(nomeLuogo(r.commessa))) + '</div>' +
            (r.voce !== 'Spese' ? '<div class="voce">' + esc(r.voce) + (r.corretta ? UFFICIO : '') + '</div>'
                                : (r.corretta ? '<div class="voce">' + UFFICIO.slice(3) + '</div>' : '')) +
            (r.corretta && !r.note ? '' :
-           '<input type="text" class="desc' + classeBlocco(r) + '" id="n' + i + '" placeholder="Cif e guanti" ' +
+           '<input type="text" class="desc' + classeBlocco(r) + '" id="n' + i + '" placeholder="' +
+           (unica ? 'Cosa e dove: Cif e guanti, Igea' : 'Cif e guanti') + '" ' +
            'value="' + esc(r.note) + '" aria-label="Cosa hai comprato"' + blocco(r) + '>') + '</div>' +
            '<input class="casella' + classeBlocco(r) + '" type="number" inputmode="decimal" min="0" step="0.5" id="v' + i +
            '" value="' + (r.valore === '' ? '' : r.valore) + '" oninput="conta()" aria-label="Importo spesa"' + blocco(r) + '></div>';
@@ -286,6 +304,8 @@ function disegna(d) {
        '<textarea id="nota" placeholder="Qualcosa da segnalare su questo mese">' + esc(d.nota) + '</textarea></div>';
 
   c.innerHTML = h;
+  mostraServizi(document.getElementById('servizi-box'), d.servizi,
+                { codice: CODICE, mese: d.mese, dopo: function (s) { D.servizi = s; conta(); } });
   document.getElementById('mese').onchange = function () { carica(this.value); };
   document.getElementById('barra').classList.remove('nascosto');
 
@@ -453,6 +473,7 @@ function conta() {
   if (!D) return;
   var tot = 0;
   D.fissi.forEach(function (f) { tot += f.importo; });
+  if (D.servizi && D.servizi.mese === D.mese) tot += D.servizi.paga;   /* ricariche e giardini fatti */
   raccogli().forEach(function (v) { tot += v.quantita * v.tariffa; });
   document.getElementById('totale').textContent = eur(tot);
 }
