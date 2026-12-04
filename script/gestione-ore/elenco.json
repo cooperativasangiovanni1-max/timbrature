@@ -1,0 +1,17 @@
+{
+  "versione": "17",
+  "data": "4 dicembre 2026",
+  "novita": "da adesso gli aggiornamenti arrivano da GitHub con il menu Aggiorna il programma; i nomi delle persone non sono piu' scritti nel codice.",
+  "file": [
+    { "nome": "Codice", "tipo": "SERVER_JS" },
+    { "nome": "App", "tipo": "SERVER_JS" },
+    { "nome": "Deposito", "tipo": "SERVER_JS" },
+    { "nome": "Servizi", "tipo": "SERVER_JS" },
+    { "nome": "Fatture", "tipo": "SERVER_JS" },
+    { "nome": "Prospetti", "tipo": "SERVER_JS" },
+    { "nome": "Importazione", "tipo": "SERVER_JS" },
+    { "nome": "Aggiornamento", "tipo": "SERVER_JS" },
+    { "nome": "appsscript", "tipo": "JSON" }
+  ],
+  "elimina": []
+}
