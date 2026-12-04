@@ -29,6 +29,11 @@ var AGG_API = 'https://script.googleapis.com/v1/projects/';
 function uiAggiornamento_() {
   try { return SpreadsheetApp.getUi(); } catch (e) { return null; }
 }
+/** A che punto siamo: un avviso in basso nel foglio, o una riga nel registro dell'editor. */
+function passoAggiornamento_(ui, testo) {
+  if (ui) { try { SS.toast(testo, 'Aggiorna il programma', 60); } catch (e) { /* niente */ } }
+  else console.log(testo);
+}
 function avvisoAggiornamento_(ui, titolo, testo) {
   if (ui) ui.alert(titolo, testo, ui.ButtonSet.OK);
   else console.log(titolo + ': ' + testo);
@@ -39,6 +44,7 @@ function aggiornaProgramma() {
   var ui = uiAggiornamento_();
   var p = PropertiesService.getScriptProperties();
   var sorgente;
+  passoAggiornamento_(ui, 'Guardo su GitHub qual è la versione nuova…');
   try { sorgente = sorgenteGithub_(); } catch (e) { avvisoAggiornamento_(ui, 'Aggiorna il programma', String(e.message || e)); return; }
   var ora = p.getProperty('aggiornamento.versione');
   if (ui) {
@@ -49,7 +55,7 @@ function aggiornaProgramma() {
     if (ui.alert('Aggiorna il programma', testo, ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
   }
   try {
-    var e = aggiornaProgramma_(sorgente);
+    var e = aggiornaProgramma_(sorgente, ui);
     avvisoAggiornamento_(ui, 'Fatto', 'Installata e pubblicata la versione ' + e.versione + ' (versione Google n. ' + e.numero + '). ' +
       e.file.length + ' file aggiornati' + (e.tenuti.length ? ', tenuti com\'erano: ' + e.tenuti.join(', ') : '') +
       (e.tolti.length ? ', tolti i doppioni: ' + e.tolti.join(', ') : '') + '.' +
@@ -90,7 +96,7 @@ function tornaVersionePrecedente() {
  * Installa e pubblica. sorgente: { sha, elenco, idApp } da sorgenteGithub_().
  * Torna { versione, numero, file: [nomi aggiornati], tenuti: [nomi rimasti] }.
  */
-function aggiornaProgramma_(sorgente) {
+function aggiornaProgramma_(sorgente, ui) {
   var lock = LockService.getScriptLock();
   lock.waitLock(30000);
   try {
@@ -98,10 +104,14 @@ function aggiornaProgramma_(sorgente) {
     var id = ScriptApp.getScriptId();
     var attuale = apiScript_('get', id + '/content').files || [];
     var manifestOra = attuale.filter(function (f) { return f.name === 'appsscript'; })[0];
+    passoAggiornamento_(ui, '1/4 Scarico da GitHub i ' + sorgente.elenco.file.length + ' file della versione ' + sorgente.elenco.versione + '…');
+    var percorsi = sorgente.elenco.file.map(function (f) {
+      return AGG_CARTELLA + f.nome + (f.tipo === 'JSON' ? '.json' : (f.tipo === 'HTML' ? '.html' : '.gs'));
+    });
+    var testi = githubTesti_(percorsi, sorgente.sha);                 /* tutti insieme: piu' veloce */
     var nuovi = {};
-    sorgente.elenco.file.forEach(function (f) {
-      var est = f.tipo === 'JSON' ? '.json' : (f.tipo === 'HTML' ? '.html' : '.gs');
-      var testo = githubTesto_(AGG_CARTELLA + f.nome + est, sorgente.sha);
+    sorgente.elenco.file.forEach(function (f, i) {
+      var testo = testi[i];
       if (f.tipo === 'JSON' && f.nome === 'appsscript') testo = manifestSicuro_(testo, manifestOra ? manifestOra.source : '');
       nuovi[f.nome] = { name: f.nome, type: f.tipo, source: testo };
     });
@@ -122,8 +132,11 @@ function aggiornaProgramma_(sorgente) {
     Object.keys(nuovi).forEach(function (n) { if (!usati[n]) finali.push(nuovi[n]); });
 
     var d = deploymentApp_(sorgente.idApp);
+    passoAggiornamento_(ui, '2/4 Installo il codice nuovo (Google lo controlla)…');
     apiScript_('put', id + '/content', { files: finali });
+    passoAggiornamento_(ui, '3/4 Creo la versione nuova…');
     var v = apiScript_('post', id + '/versions', { description: 'Versione ' + sorgente.elenco.versione + ' da GitHub (' + String(sorgente.sha).slice(0, 7) + ')' });
+    passoAggiornamento_(ui, '4/4 La pubblico per i dipendenti (versione n. ' + v.versionNumber + ')…');
     pubblicaVersione_(d, v.versionNumber);
 
     var p = PropertiesService.getScriptProperties();
@@ -162,6 +175,18 @@ function intestazioniGithub_(altre) {
   return h;
 }
 
+/** Piu' file in una volta sola (UrlFetchApp.fetchAll), nello stesso ordine. */
+function githubTesti_(percorsi, sha) {
+  var richieste = percorsi.map(function (p) {
+    return { url: 'https://raw.githubusercontent.com/' + AGG_REPO + '/' + (sha || AGG_RAMO) + '/' + p + (sha === AGG_RAMO ? '?t=' + Date.now() : ''),
+             headers: intestazioniGithub_(), muteHttpExceptions: true };
+  });
+  return UrlFetchApp.fetchAll(richieste).map(function (r, i) {
+    if (r.getResponseCode() !== 200) throw new Error('GitHub: non trovo ' + percorsi[i] + ' (errore ' + r.getResponseCode() + ').');
+    return r.getContentText();
+  });
+}
+
 function githubTesto_(percorso, sha) {
   var url = 'https://raw.githubusercontent.com/' + AGG_REPO + '/' + (sha || AGG_RAMO) + '/' + percorso +
             (sha === AGG_RAMO ? '?t=' + Date.now() : '');
@@ -190,7 +215,7 @@ function apiScript_(metodo, percorso, corpo) {
   var msg = (j.error && j.error.message) || t || ('errore ' + c);
   if (/has not been used|is disabled|not enabled|User has not enabled/i.test(msg)) {
     throw new Error('Prima va acceso un interruttore (una volta sola): apri script.google.com/home/usersettings e metti su On ' +
-                    '"API Google Apps Script". Poi riprova.');
+                    '"API Google Apps Script", aspetta un paio di minuti e riprova. (Google dice: ' + msg + ')');
   }
   if (/insufficient authentication scopes|insufficient permission/i.test(msg)) {
     throw new Error('Mancano i permessi nel file appsscript.json (script.projects e script.deployments): rimettilo come da istruzioni e riprova.');
