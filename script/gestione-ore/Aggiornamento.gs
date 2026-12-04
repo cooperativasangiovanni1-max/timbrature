@@ -29,10 +29,56 @@ var AGG_API = 'https://script.googleapis.com/v1/projects/';
 function uiAggiornamento_() {
   try { return SpreadsheetApp.getUi(); } catch (e) { return null; }
 }
-/** A che punto siamo: un avviso in basso nel foglio, o una riga nel registro dell'editor. */
+var AGG_INIZIO = 0;
+/** A che punto siamo: un avviso in basso nel foglio, o una riga nel registro dell'editor (con i secondi). */
 function passoAggiornamento_(ui, testo) {
+  if (!AGG_INIZIO) AGG_INIZIO = Date.now();
   if (ui) { try { SS.toast(testo, 'Aggiorna il programma', 60); } catch (e) { /* niente */ } }
-  else console.log(testo);
+  else console.log('[' + Math.round((Date.now() - AGG_INIZIO) / 1000) + ' s] ' + testo);
+}
+
+/**
+ * CONTROLLO, SENZA CAMBIARE NIENTE: dall'editor scegli controllaAggiornamento > Esegui.
+ * Scrive nel registro, con i secondi: cosa c'e' su GitHub, i file del progetto Google (anche quelli
+ * vecchi), i nomi definiti in due file, le app web pubblicate e quale usa l'app dei dipendenti.
+ */
+function controllaAggiornamento() {
+  AGG_INIZIO = Date.now();
+  var ui = null, log = function (x) { passoAggiornamento_(ui, x); };
+  log('Controllo, senza cambiare niente.');
+  try {
+    var s = sorgenteGithub_();
+    log('GitHub: versione ' + s.elenco.versione + ', ' + s.elenco.file.length + ' file. App web del link (config.js): ' +
+        (s.idApp ? s.idApp.slice(0, 14) + '…' : 'NON TROVATA'));
+    var id = ScriptApp.getScriptId();
+    var c = apiScript_('get', id + '/content').files || [];
+    log('Google: il progetto ha ' + c.length + ' file: ' + c.map(function (f) {
+      return f.name + ' (' + ({ SERVER_JS: 'script', HTML: 'pagina', JSON: 'manifest' }[f.type] || f.type) + ', ' +
+             Math.max(1, Math.round(String(f.source || '').length / 1024)) + ' KB)';
+    }).join(', '));
+    var dove = {};
+    c.filter(function (f) { return f.type === 'SERVER_JS'; }).forEach(function (f) {
+      (String(f.source).match(/^(?:function\s+[A-Za-z0-9_$]+|var\s+[A-Za-z0-9_$]+)/gm) || []).forEach(function (m) {
+        var n = m.replace(/^(?:function|var)\s+/, '');
+        (dove[n] = dove[n] || []).push(f.name);
+      });
+    });
+    var doppi = Object.keys(dove).filter(function (n) { return dove[n].length > 1; });
+    log(doppi.length ? 'ATTENZIONE, nomi definiti in due file (vince l\'ultimo): ' +
+                       doppi.slice(0, 20).map(function (n) { return n + ' (' + dove[n].join(' e ') + ')'; }).join('; ')
+                     : 'Nessun nome definito in due file.');
+    var dep = (apiScript_('get', id + '/deployments?pageSize=50').deployments) || [];
+    log('Pubblicazioni: ' + dep.map(function (d) {
+      var cfg = d.deploymentConfig || {};
+      var web = (d.entryPoints || []).some(function (e) { return e.entryPointType === 'WEB_APP'; });
+      return d.deploymentId.slice(0, 14) + '… ' + (cfg.versionNumber ? 'versione ' + cfg.versionNumber : 'prova (HEAD)') +
+             (web ? ', app web' : '') + (cfg.description ? ' "' + cfg.description + '"' : '') +
+             (s.idApp && d.deploymentId === s.idApp ? '  <- QUELLA DEI DIPENDENTI' : '');
+    }).join(' | '));
+    log('Fine del controllo: tutto raggiungibile. Ora puoi lanciare aggiornaProgramma (con Esegui, non Debug).');
+  } catch (err) {
+    log('ERRORE: ' + (err.message || err));
+  }
 }
 function avvisoAggiornamento_(ui, titolo, testo) {
   if (ui) ui.alert(titolo, testo, ui.ButtonSet.OK);
@@ -41,6 +87,7 @@ function avvisoAggiornamento_(ui, titolo, testo) {
 
 /** Menu Gestione ore > Aggiorna il programma. La prima volta si lancia dall'editor: scegli aggiornaProgramma > Esegui. */
 function aggiornaProgramma() {
+  AGG_INIZIO = Date.now();
   var ui = uiAggiornamento_();
   var p = PropertiesService.getScriptProperties();
   var sorgente;
@@ -102,7 +149,9 @@ function aggiornaProgramma_(sorgente, ui) {
   try {
     migraPaginaInterventi_();
     var id = ScriptApp.getScriptId();
+    passoAggiornamento_(ui, 'Leggo i file del progetto Google…');
     var attuale = apiScript_('get', id + '/content').files || [];
+    passoAggiornamento_(ui, 'Il progetto ha ' + attuale.length + ' file.');
     var manifestOra = attuale.filter(function (f) { return f.name === 'appsscript'; })[0];
     passoAggiornamento_(ui, '1/4 Scarico da GitHub i ' + sorgente.elenco.file.length + ' file della versione ' + sorgente.elenco.versione + '…');
     var percorsi = sorgente.elenco.file.map(function (f) {
@@ -131,7 +180,9 @@ function aggiornaProgramma_(sorgente, ui) {
     });
     Object.keys(nuovi).forEach(function (n) { if (!usati[n]) finali.push(nuovi[n]); });
 
+    passoAggiornamento_(ui, 'Cerco l\'app web dei dipendenti…');
     var d = deploymentApp_(sorgente.idApp);
+    passoAggiornamento_(ui, 'Trovata (versione ' + d.versione + ').');
     passoAggiornamento_(ui, '2/4 Installo il codice nuovo (Google lo controlla)…');
     apiScript_('put', id + '/content', { files: finali });
     passoAggiornamento_(ui, '3/4 Creo la versione nuova…');
